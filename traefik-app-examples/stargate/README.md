@@ -75,7 +75,7 @@ Configure in `stargate/.env`:
 5. **Trusted proxy network**: Run `docker network inspect traefik --format '{{range .IPAM.Config}}{{println .Subnet}}{{end}}'` and set `TRUSTED_PROXIES` to the actual proxy subnet.
 6. **Allowed callback hosts**: Keep `CALLBACK_ALLOWED_HOSTS` aligned with `PROTECTED_DOMAIN`.
 
-Stargate 1.8.0 listens on port 8080 in this example. It needs trusted proxy configuration to accept forwarded HTTPS metadata and return users to the application after login. Compose checks the two required values before starting. The container health check uses its bundled `wget` against `/healthz`.
+Stargate 1.8.6 listens on port 8080 in this example. It needs trusted proxy configuration to accept forwarded HTTPS metadata and return users to the application after login. Compose checks the two required values before starting. The container health check uses its bundled `wget` against `/healthz`.
 
 ### Step 2: Ensure DNS Resolution is Correct
 
@@ -128,7 +128,7 @@ Protected services enable authentication through `stargate-auth` middleware:
 
 ### Password Configuration Format
 
-Stargate 1.8.0 accepts `plaintext` and `bcrypt`. Replace older MD5/SHA512 configurations before upgrading. Single-quote bcrypt values in `.env` so Compose preserves their dollar signs:
+Stargate 1.8.6 accepts `plaintext` and `bcrypt`. Replace older MD5/SHA512 configurations before upgrading. Single-quote bcrypt values in `.env` so Compose preserves their dollar signs:
 
 ```bash
 # Plaintext password (testing environment)

@@ -75,7 +75,7 @@ LOG_MAX_FILE=3
 5. **可信代理网段**：运行 `docker network inspect traefik --format '{{range .IPAM.Config}}{{println .Subnet}}{{end}}'`，将实际代理网段填写到 `TRUSTED_PROXIES`。
 6. **允许回调的主机**：让 `CALLBACK_ALLOWED_HOSTS` 与 `PROTECTED_DOMAIN` 保持一致。
 
-本示例中的 Stargate 1.8.0 监听 8080 端口。可信代理配置用于读取 HTTPS 转发信息，并在登录后返回受保护服务；Compose 会在启动前检查两个必填值。健康检查使用镜像自带的 `wget` 请求 `/healthz`。
+本示例中的 Stargate 1.8.6 监听 8080 端口。可信代理配置用于读取 HTTPS 转发信息，并在登录后返回受保护服务；Compose 会在启动前检查两个必填值。健康检查使用镜像自带的 `wget` 请求 `/healthz`。
 
 ### 步骤 2：确保 DNS 解析正确
 
@@ -128,7 +128,7 @@ Stargate 服务配置了 Forward Auth 中间件，供其他服务使用：
 
 ### 密码配置格式
 
-Stargate 1.8.0 接受 `plaintext` 和 `bcrypt`。升级前请替换旧的 MD5/SHA512 配置。在 `.env` 中用单引号包裹 bcrypt 值，避免 Compose 展开其中的 `$`：
+Stargate 1.8.6 接受 `plaintext` 和 `bcrypt`。升级前请替换旧的 MD5/SHA512 配置。在 `.env` 中用单引号包裹 bcrypt 值，避免 Compose 展开其中的 `$`：
 
 ```bash
 # 明文密码（测试环境）
