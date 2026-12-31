@@ -22,7 +22,7 @@ STARGATE_SERVICE_NAME=stargate
 STARGATE_PREFIX=stargate
 STARGATE_DOMAIN=auth.example.com
 STARGATE_PORT=8080
-STARGATE_DOCKER_IMAGE=ghcr.io/soulteary/stargate:1.8.0
+STARGATE_DOCKER_IMAGE=ghcr.io/soulteary/stargate:1.8.6
 
 # Protected service configuration
 PROTECTED_SERVICE_NAME=protected-service
